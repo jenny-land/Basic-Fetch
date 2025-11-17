@@ -38,5 +38,20 @@ fetch("houses.json")
   .catch((err) => console.log("Oops!", err));
 //this only runs if there is an error during the above process
 
-//fetch a random color for the page
-fetch("https://www.csscolorsapi.com/api/colors/pink");
+//fetch a random color for the page using hex first,rgb as backup
+fetch("https://www.csscolorsapi.com/api/colors/pink")
+  .then((response) => response.json())
+  .then((colorObject) => {
+    const data = colorObject.data;
+    let bgColor = "pink";
+    if (data?.hex) {
+      //using optional chaining to assert for hex value
+      bgColor = "#" + data?.hex; //adds # to fetched hex value data to make it readable
+    } else if (data?.rgb) {
+      //backup color code
+      bgColor = "rgb(" + data?.hex + ")";
+    }
+    //change background
+    document.body.style.backgroundColor = bgColor;
+    console.log("Background color set to:", bgColor);
+  });
