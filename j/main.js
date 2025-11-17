@@ -39,4 +39,4 @@ fetch("houses.json")
 //this only runs if there is an error during the above process
 
 //fetch a random color for the page
-fetch("https://www.csscolorsapi.com/api/colors/random");
+fetch("https://www.csscolorsapi.com/api/colors/pink");
